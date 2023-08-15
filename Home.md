@@ -1,1 +1,1 @@
-Welcome to the mqbot wiki!
+详见Bot Function
