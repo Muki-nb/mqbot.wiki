@@ -270,7 +270,7 @@ bot.kickGroupUser(123456789,111222333);
 ### 退群 `bot.leaveGroup(group_id)`
 退出群聊。
 |Name|Type|Description|
-|----|----|----|----|
+|----|----|----|
 |`group_id`|Number|群号|
 
 ```js
