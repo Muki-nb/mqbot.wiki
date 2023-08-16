@@ -37,9 +37,10 @@ bot.on("message",(data)=>{
 ```js
 bot.sendGroupMsg(123456789, "hello world!");
 ```
-该方法将异步返回所发送消息的`message_id`。
+该方法将异步返回一个`data`，包含所发送消息的`message_id`。
 ```js
-bot.sendGroupMsg(123456789, "hello world!").then(message_id => {
+bot.sendGroupMsg(123456789, "hello world!").then(data => {
+    let message_id = data.message_id;
     //do something...
 });
 ```
@@ -55,9 +56,10 @@ bot.sendGroupMsg(123456789, "hello world!").then(message_id => {
 ```js
 bot.sendPrivateMsg(123456789, "hello world!");
 ```
-该方法将异步返回所发送消息的`message_id`。
+该方法将异步返回一个`data`，包含所发送消息的`message_id`。
 ```js
-bot.sendPrivateMsg(123456789, "hello world!").then(message_id => {
+bot.sendPrivateMsg(123456789, "hello world!").then(data => {
+    let message_id = data.message_id;
     //do something...
 });
 ```
@@ -75,10 +77,11 @@ bot.on("message",(data)=>{
     bot.reply(data,"hello world!");
 });
 ```
-该方法将异步返回所发送消息的`message_id`。
+该方法将异步返回一个`data`，包含所发送消息的`message_id`。
 ```js
 bot.on("message",(data)=>{
-    bot.reply(data,"hello world!").then(message_id => {
+    bot.reply(data,"hello world!").then(data => {
+        let message_id = data.message_id;
         //do something...
     });
 });
