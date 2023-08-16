@@ -3,22 +3,30 @@
 
 - [Bot Function](#bot-function)
   - [Basic](#basic)
-    - [`bot.on(eventName,callback)`](#botoneventnamecallback)
+    - [监听 `bot.on(eventName,callback)`](#监听-botoneventnamecallback)
   - [Chat](#chat)
-    - [`bot.sendGroupMsg(group_id,message,auto_escape?)`](#botsendgroupmsggroup_idmessageauto_escape)
-    - [`bot.sendPrivateMsg(user_id,message,auto_escape?)`](#botsendprivatemsguser_idmessageauto_escape)
-    - [`bot.reply(data,message,auto_escape?)`](#botreplydatamessageauto_escape)
-    - [`bot.deleteMsg(message_id)`](#botdeletemsgmessage_id)
+    - [发送群消息 `bot.sendGroupMsg(group_id,message,auto_escape?)`](#发送群消息-botsendgroupmsggroup_idmessageauto_escape)
+    - [发送私聊消息 `bot.sendPrivateMsg(user_id,message,auto_escape?)`](#发送私聊消息-botsendprivatemsguser_idmessageauto_escape)
+    - [回复 `bot.reply(data,message,auto_escape?)`](#回复-botreplydatamessageauto_escape)
+    - [撤回 `bot.deleteMsg(message_id)`](#撤回-botdeletemsgmessage_id)
   - [Get](#get)
+    - [获得好友列表 `bot.getFriendList()`](#获得好友列表-botgetfriendlist)
+    - [获得群组列表 `bot.getGroupList()`](#获得群组列表-botgetgrouplist)
+    - [获得群成员信息 `bot.getGroupMemberInfo(group_id, user_id)`](#获得群成员信息-botgetgroupmemberinfogroup_id-user_id)
+    - [获得群成员列表 `bot.getGroupMemberList(group_id)`](#获得群成员列表-botgetgroupmemberlistgroup_id)
   - [Set](#set)
+    - [禁言 `bot.banGroupUser(group_id,user_id,duration)`](#禁言-botbangroupusergroup_iduser_idduration)
+    - [全员禁言 `bot.banGroup(group_id,enable?)`](#全员禁言-botbangroupgroup_idenable)
+    - [踢人 `bot.kickGroupUser(group_id,user_id,reject_add_request?)`](#踢人-botkickgroupusergroup_iduser_idreject_add_request)
+    - [退群 `bot.leaveGroup(group_id)`](#退群-botleavegroupgroup_id)
 
 ## Basic
-### `bot.on(eventName,callback)`
+### 监听 `bot.on(eventName,callback)`
 监听事件。
-|Name|Description|type|Example|
+|Name|Type|Description|Example|
 |----|----|----|----|
-|eventName|事件名|String|"message":消息事件<br>"notice":通知事件<br>"request":请求事件|
-|callback|回调函数|Function|`(data)=>{/*do something*/}`|
+|`eventName`|String|事件名|`"message"`:消息事件<br>`"notice"`:通知事件<br>`"request"`:请求事件|
+|`callback`|Function|回调函数|`(data)=>{/*do something*/}`|
 ```js
 bot.on("message",(data)=>{
     //do something...
@@ -26,18 +34,18 @@ bot.on("message",(data)=>{
 ```
 
 ## Chat
-### `bot.sendGroupMsg(group_id,message,auto_escape?)`
+### 发送群消息 `bot.sendGroupMsg(group_id,message,auto_escape?)`
 发送群消息。
-|Name|Description|type|Default|
+|Name|Type|Description|Default|
 |----|----|----|----|
-|group_id|群号|Number|
-|message|发送的消息|String|
-|auto_escape|是否以纯文本发送(不解析CQ码)|Boolean|false|
+|`group_id`|Number|群号|
+|`message`|String|发送的消息|
+|`auto_escape`|Boolean|是否以纯文本发送(不解析CQ码)|`false`|
 
 ```js
 bot.sendGroupMsg(123456789, "hello world!");
 ```
-该方法将异步返回一个`data`，包含所发送消息的`message_id`。
+该方法将异步返回一个`data`，类型为`Object`。包含所发送消息的`message_id`。
 ```js
 bot.sendGroupMsg(123456789, "hello world!").then(data => {
     let message_id = data.message_id;
@@ -45,18 +53,18 @@ bot.sendGroupMsg(123456789, "hello world!").then(data => {
 });
 ```
 ---
-### `bot.sendPrivateMsg(user_id,message,auto_escape?)`
+### 发送私聊消息 `bot.sendPrivateMsg(user_id,message,auto_escape?)`
 发送私聊消息。
-|Name|Description|type|Default|
+|Name|Type|Description|Default|
 |----|----|----|----|
-|user_id|用户qq号|Number|
-|message|发送的消息|String|
-|auto_escape|是否以纯文本发送(不解析CQ码)|Boolean|false|
+|`user_id`|Number|用户qq号|
+|`message`|String|发送的消息|
+|`auto_escape`|Boolean|是否以纯文本发送(不解析CQ码)|`false`|
 
 ```js
 bot.sendPrivateMsg(123456789, "hello world!");
 ```
-该方法将异步返回一个`data`，包含所发送消息的`message_id`。
+该方法将异步返回一个`data`，类型为`Object`。包含所发送消息的`message_id`。
 ```js
 bot.sendPrivateMsg(123456789, "hello world!").then(data => {
     let message_id = data.message_id;
@@ -64,20 +72,20 @@ bot.sendPrivateMsg(123456789, "hello world!").then(data => {
 });
 ```
 ---
-### `bot.reply(data,message,auto_escape?)`
+### 回复 `bot.reply(data,message,auto_escape?)`
 监听message事件时，使用该方法可以直接对接收到消息的所在群/用户进行回复。
-|Name|Description|type|Default|
+|Name|Type|Description|Default|
 |----|----|----|----|
-|data|监听的数据|Number|
-|message|发送的消息|String|
-|auto_escape|是否以纯文本发送(不解析CQ码)|Boolean|false|
+|`data`|Number|监听的数据|
+|`message`|String|发送的消息|
+|`auto_escape`|Boolean|是否以纯文本发送(不解析CQ码)|`false`|
 
 ```js
 bot.on("message",(data)=>{
     bot.reply(data,"hello world!");
 });
 ```
-该方法将异步返回一个`data`，包含所发送消息的`message_id`。
+该方法将异步返回一个`data`，类型为`Object`。包含所发送消息的`message_id`。
 ```js
 bot.on("message",(data)=>{
     bot.reply(data,"hello world!").then(data => {
@@ -87,16 +95,185 @@ bot.on("message",(data)=>{
 });
 ```
 ---
-### `bot.deleteMsg(message_id)`
+### 撤回 `bot.deleteMsg(message_id)`
 撤回已发送的消息。
-|Name|Description|type|
+|Name|Type|Description|
 |----|----|----|
-|message_id|所需撤回消息的`message_id`|Number|
+|`message_id`|Number|所需撤回消息的`message_id`|
 ```js
 bot.deleteMsg(message_id);
 ```
 ---
 
 ## Get
+### 获得好友列表 `bot.getFriendList()`
+获得好友列表。
+该方法将异步返回一个`data`，类型为`Array`。
+其中`data`的每个元素为好友信息，类型为`Object`，具体如下。
+|Name|Type|Description|
+|----|----|----|
+|`user_id`|Number|好友的QQ号|
+|`nickname`|String|好友的昵称|
+|`remark`|String|好友的备注名|
+```js
+bot.getFriendList().then(data => {
+    console.log(data);
+    /* Output:
+    [
+        {
+            "user_id":123456789,
+            "nickname":"昵称",
+            "remark":"备注"
+        },
+        ...
+    ]
+    */
+});
+```
+---
+### 获得群组列表 `bot.getGroupList()`
+获得群组列表。
+该方法将异步返回一个`data`，类型为`Array`。
+其中`data`的每个元素为群组信息，类型为`Object`，具体如下。
+|Name|Type|Description|
+|----|----|----|
+|`group_id`|Number|群号|
+|`group_name`|String|群名|
+|`group_memo`|String|群备注|
+|`group_create_time`|Number|创建时间|
+|`group_level`|Number|群等级|
+|`member_count`|Number|群人数|
+|`max_member_count`|Number|最大人数|
+```js
+bot.getGroupList().then(data => {
+    console.log(data);
+    /* Output:
+    [
+        {
+            "group_id":123456789,
+            "group_name":"群名",
+            "group_memo":"群备注",
+            "group_create_time":123456789,
+            "group_level":0,
+            "member_count":1234,
+            "max_member_count":2000
+        },
+        ...
+    ]
+    */
+});
+```
+---
+### 获得群成员信息 `bot.getGroupMemberInfo(group_id, user_id)`
+获得群成员信息。
+|Name|Type|Description|
+|----|----|----|
+|`group_id`|Number|群号|
+|`user_id`|Number|所获取成员的qq号|
+
+该方法将异步返回一个`data`，类型为`Object`，具体如下。
+|Name|Type|Description|
+|----|----|----|
+|`group_id`|Number|群号|
+|`user_id`|Number|所获取成员的qq号|
+|`nickname`|String|所获取成员的昵称|
+|`card`|String|所获取成员的群名片|
+|`sex`|String|所获取成员的性别<br>`"male"`、`"female"`或 `"unknown"`|
+|`age`|Number|所获取成员的年龄|
+|`area`|String|地区|
+|`join_time`|Number|加群时间戳|
+|`last_sent_time`|Number|最后发言时间戳|
+|`level`|String|成员等级|
+|`role`|String|角色, owner 或 admin 或 member|
+|`unfriendly`|Boolean|是否不良记录成员|
+|`title`|String|专属头衔|
+|`title_expire_time`|Number|专属头衔过期时间戳|
+|`card_changeable`|Boolean|是否允许修改群名片|
+|`shut_up_timestamp`|Number|禁言到期时间|
+
+```js
+bot.getGroupMemberInfo(123456789,111222333).then(data => {
+    console.log(data);
+    /* Output:
+    {
+        //群成员信息
+    }
+    */
+});
+```
+---
+### 获得群成员列表 `bot.getGroupMemberList(group_id)`
+获得群成员信息的列表。
+|Name|Type|Description|
+|----|----|----|
+|`group_id`|Number|群号|
+
+该方法将异步返回一个`data`，类型为`Array`。
+其中每个元素为群成员信息，类型为`Object`，与上者 [获取群成员信息](#获得群成员信息-botgetgroupmemberinfogroupid-userid) 基本相同，但area、title等在获取列表时无法获得, 具体应以单独的成员信息为准。
+
+```js
+bot.getGroupMemberList(123456789).then(data => {
+    console.log(data);
+    /* Output:
+    [
+        {
+            //群成员信息
+        },
+        ...
+    ]
+    */
+});
+```
+---
+
 
 ## Set
+注意，管理员功能需要有<b>对应权限</b>才可操作。
+
+### 禁言 `bot.banGroupUser(group_id,user_id,duration)`
+禁言群成员。
+|Name|Type|Description|
+|----|----|----|
+|`group_id`|Number|群号|
+|`user_id`|Number|需要禁言的群成员qq号|
+|`duration`|Number|时长，单位为秒|
+
+```js
+bot.banGroupUser(123456789,111222333,30*60); //禁言30分钟
+```
+---
+### 全员禁言 `bot.banGroup(group_id,enable?)`
+设置全员禁言。
+|Name|Type|Description|Default|
+|----|----|----|----|
+|`group_id`|Number|群号|
+|`enable`|Boolean|是否开启全员禁言|`true`|
+
+```js
+bot.banGroup(123456789); //开启全员禁言
+
+bot.banGroup(123456789, false); //关闭全员禁言
+```
+---
+### 踢人 `bot.kickGroupUser(group_id,user_id,reject_add_request?)`
+移除群成员。
+|Name|Type|Description|Default|
+|----|----|----|----|
+|`group_id`|Number|群号|
+|`user_id`|Number|需要踢出群聊的成员的qq号|
+|`reject_add_request`|Boolean|是否不再接受群申请|`false`|
+
+```js
+bot.kickGroupUser(123456789,111222333);
+```
+---
+### 退群 `bot.leaveGroup(group_id)`
+退出群聊。
+|Name|Type|Description|
+|----|----|----|----|
+|`group_id`|Number|群号|
+
+```js
+bot.leaveGroup(123456789);
+```
+---
