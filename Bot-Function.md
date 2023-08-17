@@ -32,7 +32,7 @@
 监听事件。
 |Name|Type|Description|Example|
 |----|----|----|----|
-|`eventName`|String|事件名|`"message"`:消息事件<br>`"notice"`:通知事件<br>`"request"`:请求事件|
+|`eventName`|String|事件名|[常用事件](https://github.com/Muki-nb/mqbot/wiki/Bot-Event)|
 |`callback`|Function|回调函数|`(data)=>{/*do something*/}`|
 ```js
 bot.on("message",(data)=>{
@@ -43,7 +43,7 @@ bot.on("message",(data)=>{
 停止监听事件。
 |Name|Type|Description|Example|
 |----|----|----|----|
-|`eventName`|String|事件名|`"message"`:消息事件<br>`"notice"`:通知事件<br>`"request"`:请求事件|
+|`eventName`|String|事件名|[常用事件](https://github.com/Muki-nb/mqbot/wiki/Bot-Event)|
 ```js
 bot.off("message");
 ```
