@@ -4,6 +4,7 @@
 - [Bot Function](#bot-function)
   - [Basic](#basic)
     - [监听 `bot.on(eventName,callback)`](#监听-botoneventnamecallback)
+    - [停止监听 `bot.off(eventName)`](#停止监听-botoffeventname)
   - [Chat](#chat)
     - [发送群消息 `bot.sendGroupMsg(group_id,message,auto_escape?)`](#发送群消息-botsendgroupmsggroup_idmessageauto_escape)
     - [发送私聊消息 `bot.sendPrivateMsg(user_id,message,auto_escape?)`](#发送私聊消息-botsendprivatemsguser_idmessageauto_escape)
@@ -15,6 +16,12 @@
     - [获得群成员信息 `bot.getGroupMemberInfo(group_id, user_id)`](#获得群成员信息-botgetgroupmemberinfogroup_id-user_id)
     - [获得群成员列表 `bot.getGroupMemberList(group_id)`](#获得群成员列表-botgetgroupmemberlistgroup_id)
   - [Set](#set)
+    - [设置管理员 `bot.setGroupAdmin(group_id,user_id,enable?)`](#设置管理员-botsetgroupadmingroup_iduser_idenable)
+    - [设置群名片 `bot.setGroupCard(group_id,user_id,card?)`](#设置群名片-botsetgroupcardgroup_iduser_idcard)
+    - [设置群头衔 `bot.setGroupSpecialTitle(group_id,user_id,special_title)`](#设置群头衔-botsetgroupspecialtitlegroup_iduser_idspecial_title)
+  - [Operation](#operation)
+    - [处理好友添加 `bot.setFriendAddRequest(flag,approve?,remark?)`](#处理好友添加-botsetfriendaddrequestflagapproveremark)
+    - [处理群聊申请 `bot.setGroupAddRequest(flag,sub_type,approve?,reason?)`](#处理群聊申请-botsetgroupaddrequestflagsub_typeapprovereason)
     - [禁言 `bot.banGroupUser(group_id,user_id,duration)`](#禁言-botbangroupusergroup_iduser_idduration)
     - [全员禁言 `bot.banGroup(group_id,enable?)`](#全员禁言-botbangroupgroup_idenable)
     - [踢人 `bot.kickGroupUser(group_id,user_id,reject_add_request?)`](#踢人-botkickgroupusergroup_iduser_idreject_add_request)
@@ -32,6 +39,15 @@ bot.on("message",(data)=>{
     //do something...
 });
 ```
+### 停止监听 `bot.off(eventName)`
+停止监听事件。
+|Name|Type|Description|Example|
+|----|----|----|----|
+|`eventName`|String|事件名|`"message"`:消息事件<br>`"notice"`:通知事件<br>`"request"`:请求事件|
+```js
+bot.off("message");
+```
+
 
 ## Chat
 ### 发送群消息 `bot.sendGroupMsg(group_id,message,auto_escape?)`
@@ -228,7 +244,86 @@ bot.getGroupMemberList(123456789).then(data => {
 
 
 ## Set
-注意，管理员功能需要有<b>对应权限</b>才可操作。
+注意，对于部分群组的管理员功能，需要有<b>对应权限</b>才可操作。
+
+### 设置管理员 `bot.setGroupAdmin(group_id,user_id,enable?)`
+设置群组管理员。
+|Name|Type|Description|Default|
+|----|----|----|----|
+|`group_id`|Number|群号|
+|`user_id`|Number|需要设置的用户qq号|
+|`enable`|Boolean|是否设为管理员<br>`false`表示取消管理员权限|`true`|
+```js
+bot.setGroupAdmin(123456789,111222333); //设为管理员
+```
+---
+
+### 设置群名片 `bot.setGroupCard(group_id,user_id,card?)`
+设置群名片。
+|Name|Type|Description|Default|
+|----|----|----|----|
+|`group_id`|Number|群号|
+|`user_id`|Number|需要设置的用户qq号|
+|`card`|String|群名片|`""`|
+
+```js
+bot.setGroupCard(123456789,111222333,"test"); //设置群名片为 test
+
+bot.setGroupCard(123456789,111222333); //清空群名片
+```
+---
+
+### 设置群头衔 `bot.setGroupSpecialTitle(group_id,user_id,special_title)`
+设置群名片。
+|Name|Type|Description|
+|----|----|----|
+|`group_id`|Number|群号|
+|`user_id`|Number|需要设置的用户qq号|
+|`special_title`|String|群头衔|
+
+```js
+bot.setGroupSpecialTitle(123456789,111222333,"大佬"); //设置群头衔为 大佬
+```
+---
+
+
+## Operation
+注意，对于部分群组的管理员功能，需要有<b>对应权限</b>才可操作。
+
+### 处理好友添加 `bot.setFriendAddRequest(flag,approve?,remark?)`
+处理好友添加的通知。
+
+|Name|Type|Description|Default|
+|----|----|----|----|
+|`flag`|String|好友请求标识。详见事件`request.friend`|
+|`approve`|Boolean|是否添加|`true`|
+|`remark`|String|备注，添加时可用|`""`|
+
+```js
+//自动同意添加好友请求
+bot.on("request.friend",data => {
+    bot.setFriendAddRequest(data.flag);
+});
+```
+---
+
+### 处理群聊申请 `bot.setGroupAddRequest(flag,sub_type,approve?,reason?)`
+处理群聊申请的通知。
+
+|Name|Type|Description|Default|
+|----|----|----|----|
+|`flag`|String|群聊申请请求标识。详见事件`request.group.add`或`request.group.invite`|
+|`sub_type`|String|子类型，`add`或`invite`<br>具体可根据`request.group`中的`data.sub_type`决定|
+|`approve`|Boolean|是否同意|`true`|
+|`reason`|String|拒绝原因，拒绝时可用|`""`|
+
+```js
+//自动同意群聊申请/邀请
+bot.on("request.group",data => {
+    bot.setGroupAddRequest(data.flag,data.sub_type);
+});
+```
+---
 
 ### 禁言 `bot.banGroupUser(group_id,user_id,duration)`
 禁言群成员。
